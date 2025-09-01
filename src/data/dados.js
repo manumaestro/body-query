@@ -27,7 +27,7 @@ const bruxos = [
         casa: "Grifinória",
         ano: 7,
         varinha: "Salgueiro e pelo de unicórnio, 35cm",
-        mascote: "Coruja (Pígdêu)",
+        mascote: "Rato (Perebas)",
         patrono: "Cachorro Jack Russell Terrier",
         especialidade: "Xadrez bruxo ♟️",
         vivo: true
@@ -38,7 +38,7 @@ const bruxos = [
         casa: "Sonserina",
         ano: 7,
         varinha: "Azevinho e pelo de unicórnio, 25cm",
-        mascote: "Coruja (sem nome)",
+        mascote: "Coruja-águia (sem nome)",
         patrono: "Indefinido",
         especialidade: "Poções 💀",
         vivo: true
@@ -49,7 +49,7 @@ const bruxos = [
         casa: "Corvinal",
         ano: 6,
         varinha: "Madeira desconhecida e núcleo não revelado",
-        mascote: "Lebre (patrono)",
+        mascote: "Lebre (Sem nome)",
         patrono: "Lebre",
         especialidade: "Criaturas mágicas ✨",
         vivo: true
@@ -64,24 +64,27 @@ const casas = [
 ];
 
 const varinhas = [
-    { id: 1, material: "Azevinho", nucleo: "Pena de Fênix", comprimento: "28cm" },
-    { id: 2, material: "Videira", nucleo: "Fibra de Coração de Dragão", comprimento: "27cm" },
-    { id: 3, material: "Salgueiro", nucleo: "Pelo de Unicórnio", comprimento: "35cm" },
-    { id: 4, material: "Carvalho Inglês", nucleo: "Pelo de Testrálio", comprimento: "32cm" }
+    { id: 1, material: "Azevinho", nucleo: "Pena de Fênix", comprimento: 28 },
+    { id: 2, material: "Videira", nucleo: "Fibra de Coração de Dragão", comprimento: 27 },
+    { id: 3, material: "Salgueiro", nucleo: "Pelo de Unicórnio", comprimento: 35 },
+    { id: 4, material: "Carvalho Inglês", nucleo: "Pelo de Testrálio", comprimento: 32 },
+    { id: 5, material: "Madeira desconhecida", nucleo: " não revelado", comprimento: 35 }
 ];
 
 const animais = [
-    { id: 1, nome: "Coruja", tipo: "Correio/Companhia" },
-    { id: 2, nome: "Gato", tipo: "Companhia" },
-    { id: 3, nome: "Sapo", tipo: "Companhia" },
-    { id: 4, nome: "Rato", tipo: "Companhia" }
+    { id: 1, nome: "Edwiges", tipo: "Coruja" },
+    { id: 2, nome: "Bichento", tipo: "Gato" },
+    { id: 3, nome: "Perebas", tipo: "Rato" },
+    { id: 4, nome: "sem nome", tipo: "Coruja-águia" },
+    { id: 5, nome: "Sem nome", tipo: "Lebre" }
 ];
 
 const pocoes = [
     { id: 1, nome: "Polissuco", efeito: "Transforma na aparência de outra pessoa" },
     { id: 2, nome: "Felix Felicis", efeito: "Sorte temporária" },
     { id: 3, nome: "Amortentia", efeito: "Poção do amor" },
-    { id: 4, nome: "Veritaserum", efeito: "Força a dizer a verdade" }
+    { id: 4, nome: "Veritaserum", efeito: "Força a dizer a verdade" },
+    { id: 5, nome: "Veritaserum", efeito: "Força a dizer a verdade" }
 ];
 
-export default { bruxos, casas, varinhas, animais, pocoes };
+export default { bruxos, casas, varinhas, animais, pocoes, };

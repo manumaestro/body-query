@@ -3,7 +3,7 @@ import express from "express";
 import dotenv from "dotenv";
 
 import dados from "./src/data/dados.js";
-const { bruxos } = dados;
+const { bruxos, varinhas, pocoes, casas, animais } = dados;
 
 // Criar aplicação com Express e configurar para aceitar JSON
 const app = express();
@@ -89,6 +89,101 @@ app.post('/bruxos', (req, res) => {
     });
 });
 
+// Rota das varinhas
+
+app.get('/varinhas', (req, res) => {
+    const { material, nucleo, comprimento } = req.query;
+    let resultado = varinhas;
+  
+    if (material) {
+        resultado = resultado.filter((m) => m.material.toLowerCase().includes(material.toLowerCase()));
+    }
+  
+    if (nucleo) {
+        resultado = resultado.filter((n) => n.nucleo.toLowerCase().includes(nucleo.toLowerCase()));
+    }
+
+    if (comprimento) {
+        resultado = resultado.filter((c) => c.comprimento.toLowerCase().includes(comprimento.toLowerCase()));
+    }
+  
+    res.status(201).json({
+      total: resultado.length,
+      data: resultado
+    });
+});
+
+// Criar uma nova varinha
+app.post('/varinhas', (req, res) => {
+    const { material, nucleo, comprimento } = req.body;
+   
+    console.log('Dados recebidos:', req.body);
+    
+  
+    if (!material || !nucleo || !comprimento) {
+        return res.status(404).json({
+            sucess: false,
+            message: "Material, núcleo e comprimento são obrigatórios!"
+        });
+    }
+
+    const novaVarinha = {
+        id: varinhas.length + 1,
+        material,
+        nucleo,
+        comprimento,
+    };
+
+    varinhas.push(novaVarinha);
+
+
+    res.status(201).json({
+        sucess: true,
+        message: "Nova varinha criada com sucesso!",
+        data: novaVarinha
+    });
+});
+
+
+// Rota animais 
+
+app.get('/animais', (req, res) => {
+    const { nome, tipo } = req.query;
+    let resultado = animais;
+  
+    if (nome) {
+        resultado = resultado.filter((n) => n.nome.toLowerCase().includes(nome.toLowerCase()));
+    }
+
+    if (tipo) {
+        resultado = resultado.filter((t) => t.tipo.toLowerCase().includes(tipo.toLowerCase()));
+    }
+
+    res.status(200).json({
+        total: resultado.length,
+        data: resultado
+      });
+});
+
+// Rota poções
+
+app.get('/pocoes', (req, res) => {
+    const { nome, efeito } = req.query;
+    let resultado = pocoes;
+  
+    if (nome) {
+        resultado = resultado.filter((n) => b.nome.toLowerCase().includes(nome.toLowerCase()));
+    }
+
+    if (efeito) {
+        resultado = resultado.filter((e) => b.efeito.toLowerCase().includes(efeito.toLowerCase()));
+    }
+
+    res.status(200).json({
+        total: resultado.length,
+        data: resultado
+      });
+});
 
 // Iniciar servidor escutando na porta definida
 app.listen(serverPort, () => {
